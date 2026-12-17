@@ -1,0 +1,39 @@
+# Copy to terraform.tfvars and fill in. Emails must never have been used for an AWS account.
+
+############ Organization mode ############
+# "new"      -> creates the Organization, OUs and shared accounts.
+# "existing" -> reads your Organization; anything with an existing_* ID below is
+#               imported (and moved into the right OU) instead of created.
+organization_mode = "new"
+
+# existing mode only (leave empty to create):
+existing_security_ou_id            = "" # ou-xxxx-xxxxxxxx, must be directly under root
+existing_ou_ids                    = {} # e.g. { Prod = "ou-ab12-34cd56ef", Sandbox = "ou-ab12-9z8y7x6w" }
+existing_log_archive_account_id    = ""
+existing_audit_account_id          = ""
+existing_aft_management_account_id = ""
+
+############ New account emails (only needed for accounts being created) ############
+log_archive_account_email    = "aws-log-archive@example.com"
+audit_account_email          = "aws-audit@example.com"
+aft_management_account_email = "aws-aft-mgmt@example.com"
+
+home_region      = "us-west-2"
+governed_regions = ["us-west-2"]
+allowed_regions  = ["us-west-2"]
+
+# Phase 2 values (from scripts/lookup-ids.sh after the landing zone exists)
+identity_center_enabled_baseline_arn = ""
+region_deny_control_arn              = ""
+
+# Extra built-in controls per OU, on top of the common set in controls.tf
+governed_ous = {
+  Infrastructure = {}
+  Prod = {
+    elective_controls = [
+      "AWS-GR_RESTRICT_S3_CROSS_REGION_REPLICATION",
+    ]
+  }
+  NonProd = {}
+  Sandbox = {}
+}
