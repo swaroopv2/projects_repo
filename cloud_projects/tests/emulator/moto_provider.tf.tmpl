@@ -1,0 +1,24 @@
+# Template: run.sh copies it as provider_override.tf into a TEMPORARY copy
+# of 01-landing-zone. Points the AWS provider at a local Moto server instead of
+# real AWS. Never copy it into 01-landing-zone itself.
+provider "aws" {
+  region     = "us-west-2"
+  access_key = "test"
+  secret_key = "test"
+
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = false
+
+  endpoints {
+    organizations = "http://localhost:5000"
+    iam           = "http://localhost:5000"
+    kms           = "http://localhost:5000"
+    sts           = "http://localhost:5000"
+    controltower  = "http://localhost:5000" # not emulated: calls fail on purpose
+  }
+
+  default_tags {
+    tags = var.default_tags
+  }
+}

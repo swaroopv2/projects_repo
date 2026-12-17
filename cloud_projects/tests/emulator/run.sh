@@ -57,7 +57,7 @@ FAKE_IDC_ARN='arn:aws:controltower:us-west-2:123456789012:enabledbaseline/XEXAMP
 lz_copy() { # $1 = dir name
   rm -rf "$WORK/$1"; cp -r "$ROOT/01-landing-zone" "$WORK/$1"
   rm -rf "$WORK/$1/.terraform" "$WORK/$1"/terraform.tfstate* "$WORK/$1/terraform.tfvars"
-  cp "$HERE/provider_override.tf" "$WORK/$1/"
+  cp "$HERE/moto_provider.tf.tmpl" "$WORK/$1/provider_override.tf"
   (cd "$WORK/$1" && "$TF" init -input=false -no-color >/dev/null)
 }
 
