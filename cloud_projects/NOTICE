@@ -1,0 +1,14 @@
+AWS Control Tower landing zone example
+Copyright 2026 The aws-control-tower-landing-zone contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project includes unmodified files from AWS Control Tower Account Factory
+for Terraform (https://github.com/aws-ia/terraform-aws-control_tower_account_factory),
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Licensed under the Apache License, Version 2.0. See aft-repos/LICENSE-AFT and
+aft-repos/NOTICE-AFT.
+
+This project is not affiliated with, endorsed by, or supported by Amazon Web
+Services. "AWS", "AWS Control Tower" and related names are trademarks of
+Amazon.com, Inc. or its affiliates.
